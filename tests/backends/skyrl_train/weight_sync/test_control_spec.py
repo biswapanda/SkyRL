@@ -134,7 +134,7 @@ def test_factory_closes_every_provider_client_after_failure(monkeypatch, fail_at
             colocate_all=False,
             rank=0,
             inference_world_size=1,
-            source_factory=lambda *args: object(),
+            source_factory=lambda *args: SimpleNamespace(),
             draft_source_factory=None,
             server_urls=["http://worker"],
             data_parallel_size=1,

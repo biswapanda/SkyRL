@@ -521,7 +521,6 @@ def test_trainer_init_does_not_compute_the_source_metadata(monkeypatch, backend)
 
     monkeypatch.setattr(weight_sync, "get_transfer_strategy", lambda *_: backend)
     monkeypatch.setattr(weight_senders, "_build_sender_init_info", lambda **_: (SimpleNamespace(), None))
-    monkeypatch.setattr(weight_senders, "SkyrlWeightSyncClient", lambda *a, **k: SimpleNamespace())
     monkeypatch.setattr(factory.WeightTransferTrainerFactory, "trainer_init", staticmethod(fake_trainer_init))
 
     source = Source()
