@@ -310,6 +310,9 @@ class DynamoInferenceClient(RemoteInferenceClient):
     async def _call_all_servers(self, *args, **kwargs):
         raise RuntimeError("Dynamo engine controls are owned by the weight-update transaction")
 
+    async def _call_server(self, *args, **kwargs):
+        raise RuntimeError("Dynamo engine controls are owned by the weight-update transaction")
+
     def increment_weight_version(self):
         raise RuntimeError("Dynamo policy epochs are committed only by a successful update transaction")
 

@@ -435,6 +435,9 @@ async def test_alternate_generation_and_legacy_controls_cannot_bypass_gate(monke
         await client.sample({})
     with pytest.raises(RuntimeError, match="transaction"):
         await client.resume_generation()
+    client._get_session = AsyncMock(side_effect=AssertionError("native control attempted network I/O"))
+    with pytest.raises(RuntimeError, match="transaction"):
+        await client.reset_prefix_cache()
     with pytest.raises(RuntimeError, match="committed"):
         client.increment_weight_version()
 
